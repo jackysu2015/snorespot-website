@@ -1,7 +1,6 @@
 const header = document.querySelector('[data-header]');
 const menuButton = document.querySelector('[data-menu-button]');
 const menu = document.querySelector('[data-menu]');
-const dialog = document.querySelector('[data-launch-dialog]');
 
 const syncHeader = () => header?.classList.toggle('scrolled', window.scrollY > 18);
 syncHeader();
@@ -21,23 +20,6 @@ menuButton?.addEventListener('click', () => {
 });
 
 menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-
-document.querySelectorAll('[data-launch-trigger]').forEach((button) => {
-  button.addEventListener('click', () => {
-    closeMenu();
-    if (typeof dialog?.showModal === 'function') dialog.showModal();
-  });
-});
-
-document.querySelectorAll('[data-dialog-close]').forEach((button) => {
-  button.addEventListener('click', () => dialog?.close());
-});
-
-dialog?.addEventListener('click', (event) => {
-  const bounds = dialog.getBoundingClientRect();
-  const inside = event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
-  if (!inside) dialog.close();
-});
 
 document.querySelectorAll('details').forEach((item) => {
   item.addEventListener('toggle', () => {
